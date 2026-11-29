@@ -1,5 +1,6 @@
 package com.mo_guang.ctpp.registry;
 
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.item.ComponentItem;
 import com.gregtechceu.gtceu.api.item.component.FoodStats;
 
@@ -11,6 +12,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import com.mo_guang.ctpp.common.item.debug.ContraptionDebugToolItem;
 import com.tterrag.registrate.util.entry.ItemEntry;
+
+import java.util.Locale;
 
 import static com.mo_guang.ctpp.CTPPRegistration.REGISTRATE;
 
@@ -29,6 +32,21 @@ public class CTPPItems {
             .register();
     public static ItemEntry<Item> STEEL_MECHANISM = REGISTRATE.item("steel_mechanism", Item::new).cnlang("钢铁构件")
             .register();
+
+    @SuppressWarnings("unchecked")
+    public static final ItemEntry<Item>[] PRECISION_MECHANISMS = new ItemEntry[GTValues.TIER_COUNT];
+
+    static {
+        for (int tier : GTValues.tiersBetween(GTValues.LV, GTValues.MAX)) {
+            String name = GTValues.VN[tier];
+            PRECISION_MECHANISMS[tier] = REGISTRATE
+                    .item(name.toLowerCase(Locale.ROOT) + "_precision_mechanism", Item::new)
+                    .cnlang(name + " 精密构件")
+                    .lang(name + " Precision Mechanism")
+                    .register();
+        }
+    }
+
     public static ItemEntry<ComponentItem> DOUBLE_BLAZE_CAKE = REGISTRATE
             .item("double_blaze_cake", ComponentItem::create)
             .cnlang("双层烈焰蛋糕")
