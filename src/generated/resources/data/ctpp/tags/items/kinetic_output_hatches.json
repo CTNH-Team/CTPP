@@ -1,0 +1,19 @@
+{
+  "values": [
+    "ctpp:ulv_kinetic_output_box",
+    "ctpp:lv_kinetic_output_box",
+    "ctpp:mv_kinetic_output_box",
+    "ctpp:hv_kinetic_output_box",
+    "ctpp:ev_kinetic_output_box",
+    "ctpp:iv_kinetic_output_box",
+    "ctpp:luv_kinetic_output_box",
+    "ctpp:zpm_kinetic_output_box",
+    "ctpp:uv_kinetic_output_box",
+    "ctpp:uhv_kinetic_output_box",
+    "ctpp:uev_kinetic_output_box",
+    "ctpp:uiv_kinetic_output_box",
+    "ctpp:uxv_kinetic_output_box",
+    "ctpp:opv_kinetic_output_box",
+    "ctpp:max_kinetic_output_box"
+  ]
+}

@@ -6,10 +6,12 @@ import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
 
 import com.mo_guang.ctpp.CTPP;
+import com.mo_guang.ctpp.data.tags.ItemTags;
 import com.mo_guang.ctpp.registry.CTPPMachines;
 import com.mo_guang.ctpp.registry.CTPPMultiblockMachines;
 import com.simibubi.create.AllBlocks;
 import tech.vixhentx.mcmod.ctnhlib.client.ponder.CTNHPonderTagHelper;
+import tech.vixhentx.mcmod.ctnhlib.client.ponder.PonderTagItemGroups;
 
 import static com.mo_guang.ctpp.CTPPRegistration.REGISTRATE;
 
@@ -42,11 +44,8 @@ public final class CTPPPonderTags {
                 .add(CTPPMultiblockMachines.WINDMILL_CONTROL_CENTER.getId())
                 .add(CTPPMachines.CARBON_BRUSHES.getId());
 
-        var hatchTag = helper.addToTag(KineticHatch);
-        for (int tier : GTValues.ALL_TIERS) {
-            hatchTag.add(CTPPMachines.KINETIC_INPUT_BOX[tier].getId());
-            hatchTag.add(CTPPMachines.KINETIC_OUTPUT_BOX[tier].getId());
-        }
+        PonderTagItemGroups.addItemTagGroup(helper, KineticHatch, ItemTags.KINETIC_INPUT_HATCHES);
+        PonderTagItemGroups.addItemTagGroup(helper, KineticHatch, ItemTags.KINETIC_OUTPUT_HATCHES);
 
         CTPP.LOGGER.info("Ponder tags initialized");
     }

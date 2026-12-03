@@ -12,9 +12,13 @@ import com.mo_guang.ctpp.client.ponder.kinetic.KineticGenerator;
 import com.mo_guang.ctpp.client.ponder.kinetic.KineticHatch;
 import com.mo_guang.ctpp.client.ponder.kinetic.SmashingFactory;
 import com.mo_guang.ctpp.client.ponder.kinetic.WindmillControlCenter;
+import com.mo_guang.ctpp.data.tags.ItemTags;
 import com.mo_guang.ctpp.registry.CTPPBlocks;
 import com.mo_guang.ctpp.registry.CTPPMachines;
 import com.mo_guang.ctpp.registry.CTPPMultiblockMachines;
+import tech.vixhentx.mcmod.ctnhlib.client.ponder.CTNHPonderItemTags;
+
+import java.util.List;
 
 public final class CTPPPonderScenes {
 
@@ -35,13 +39,8 @@ public final class CTPPPonderScenes {
                 .addStoryBoard("windmill_control_center/common", WindmillControlCenter::Common,
                         CTPPPonderTags.CTPPPonder);
 
-        ResourceLocation[] kineticHatches = new ResourceLocation[GTValues.ALL_TIERS.length * 2];
-        int index = 0;
-        for (int tier : GTValues.ALL_TIERS) {
-            kineticHatches[index++] = CTPPMachines.KINETIC_INPUT_BOX[tier].getId();
-            kineticHatches[index++] = CTPPMachines.KINETIC_OUTPUT_BOX[tier].getId();
-        }
-        helper.forComponents(kineticHatches)
+        CTNHPonderItemTags.forItemTags(helper, CTPPMachines.KINETIC_INPUT_BOX[GTValues.HV].getId(),
+                List.of(ItemTags.KINETIC_INPUT_HATCHES, ItemTags.KINETIC_OUTPUT_HATCHES))
                 .addStoryBoard("kinetic_hatch/common", KineticHatch::Common, CTPPPonderTags.KineticHatch);
 
         helper.forComponents(CTPPMachines.CARBON_BRUSHES.getId(), CTPPBlocks.GENERATOR_COIL.getId())
