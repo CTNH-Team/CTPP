@@ -140,21 +140,9 @@ public class CTPPMachines {
     @EN("Energy Output for Generator Coil")
     static Lang carbon_brushes;
 
-    @CN("交易机：按单据买卖物品与流体")
-    @EN("Trading Machine: buys and sells items or fluids from tickets")
-    static Lang market_trading;
-
-    @CN("放入单据、货物与金钱后按单据逐条自动交易")
-    @EN("Load tickets, goods and money; tickets are settled one line at a time")
-    static Lang market_trading_tooltip;
-
-    @CN("每笔交易移动 1 个物品 / 1mB 流体，价格即单价")
-    @EN("Each trade moves 1 item or 1mB of fluid; the ticket price is the unit price")
-    static Lang market_batch;
-
-    @CN("货物模式（无 / 自动输出 / 代理）在方向设置中配置")
-    @EN("Goods modes (None / Auto Output / Proxy) are set in Directional Setup")
-    static Lang market_io_hint;
+    @CN("§7老实造产线，很枯燥吧")
+    @EN("§7Building production lines the honest way gets boring, huh?")
+    static Lang market_flavor;
 
     /**
      * Registers the three trading machines: stress-driven, LV and MV.
@@ -183,8 +171,7 @@ public class CTPPMachines {
                 .rotationState(RotationState.ALL)
                 .modelProperty(GTMachineModelProperties.IS_ACTIVE, false)
                 .model(createMarketModel(true))
-                .tooltips(market_trading.translate(), market_trading_tooltip.translate(),
-                        market_batch.translate(), market_io_hint.translate())
+                .tooltips(market_flavor.translate())
                 .register();
 
         for (int tier : new int[] { LV, MV }) {
@@ -197,8 +184,7 @@ public class CTPPMachines {
                     .tier(tier)
                     .modelProperty(GTMachineModelProperties.IS_ACTIVE, false)
                     .model(createMarketModel(false))
-                    .tooltips(market_trading.translate(), market_trading_tooltip.translate(),
-                            market_batch.translate(), market_io_hint.translate())
+                    .tooltips(market_flavor.translate())
                     .register();
         }
     }
