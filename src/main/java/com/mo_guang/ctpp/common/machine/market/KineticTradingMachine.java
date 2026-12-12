@@ -18,16 +18,12 @@ import java.util.Locale;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
-/** Trading machine driven by Create rotation; each settled trade bills the network. */
+/** Trading machine driven by Create rotation; rotation draws stress even between trades. */
 @Prefix("market")
 @Category("machine")
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 public class KineticTradingMachine extends TradingMachine implements IKineticMachine {
-
-    @CN("接入动力网络时持续施加应力")
-    @EN("Applies stress for as long as the network turns it")
-    private static Lang kinetic_trading_tooltip;
 
     @CN("§a应力消耗：§f%s su/RPM")
     @EN("§aStress Impact: §f%s su/RPM")
@@ -88,11 +84,5 @@ public class KineticTradingMachine extends TradingMachine implements IKineticMac
     /** The stress this machine adds to a network, before Create scales it by the shaft speed. */
     private float stressImpact() {
         return getKineticDefinition().getTorque();
-    }
-
-    @Override
-    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        tooltip.add(kinetic_trading_tooltip.translate());
-        return true;
     }
 }

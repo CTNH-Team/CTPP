@@ -111,6 +111,14 @@ public class TradingMachine extends TieredEnergyMachine implements IFancyUIMachi
     @Persisted
     private double tradeDebt;
 
+    // Sync only the transition: the progress widget already handles the fractional value.
+    @DescSynced
+    private boolean charging;
+
+    boolean isCharging() {
+        return charging;
+    }
+
     /** Server-side only: ticket slot that settled last, or -1. */
     private int lastTicketSlot = -1;
 
@@ -164,9 +172,10 @@ public class TradingMachine extends TieredEnergyMachine implements IFancyUIMachi
      */
     private void tickTrades() {
         storedBalance = CurrencyUtil.total(moneyInventory.storage, storedBalance);
-        tickAutoOutput();
         try {
+            tickAutoOutput();
             advanceTrading();
+            charging = tradeDebt > 0 && lastResult != TradeExecutor.Result.SUCCESS;
         } finally {
             // Unconditional: the purse was folded into the balance above, so skipping this on any early exit would
             // strand coins in the balance and make them vanish from the slots.
@@ -265,6 +274,7 @@ public class TradingMachine extends TieredEnergyMachine implements IFancyUIMachi
      */
     protected TradeExecutor.Result readiness() {
         TradeExecutor.Result blocker = null;
+        boolean exhausted = false;
         for (int slot = 0; slot < ticketInventory.getSlots(); slot++) {
             ItemStack ticket = ticketInventory.getStackInSlot(slot);
             if (!MarketTicket.isTicket(ticket)) {
@@ -275,13 +285,17 @@ public class TradingMachine extends TieredEnergyMachine implements IFancyUIMachi
             if (result == TradeExecutor.Result.SUCCESS) {
                 return result;
             }
+            exhausted |= result == TradeExecutor.Result.EXHAUSTED;
             // "Nothing to do here" is the fallback reason; anything else is a concrete blocker worth reporting.
             if (blocker == null && result != TradeExecutor.Result.EXHAUSTED &&
                     result != TradeExecutor.Result.NO_ENTRIES) {
                 blocker = result;
             }
         }
-        return blocker != null ? blocker : TradeExecutor.Result.EXHAUSTED;
+        if (blocker != null) {
+            return blocker;
+        }
+        return exhausted ? TradeExecutor.Result.EXHAUSTED : TradeExecutor.Result.NO_ENTRIES;
     }
 
     /** Result reported when {@link #canTrade()} is false. */
@@ -495,7 +509,6 @@ public class TradingMachine extends TieredEnergyMachine implements IFancyUIMachi
 
     @Override
     public Widget createUIWidget() {
-        // No background: this group spans the player-inventory strip too.
         WidgetGroup group = new WidgetGroup(0, 0, MarketUI.PAGE_WIDTH, MarketUI.PAGE_HEIGHT);
         MarketUI.build(group, this);
         return group;
@@ -514,7 +527,8 @@ public class TradingMachine extends TieredEnergyMachine implements IFancyUIMachi
         tooltipsPanel.attachTooltips(new IFancyTooltip.Basic(
                 () -> GuiTextures.INSUFFICIENT_INPUT,
                 () -> List.of(lastResult.describe().withStyle(ChatFormatting.RED)),
-                () -> lastResult != TradeExecutor.Result.SUCCESS && lastResult != TradeExecutor.Result.NO_ENTRIES &&
+                () -> !charging && lastResult != TradeExecutor.Result.SUCCESS &&
+                        lastResult != TradeExecutor.Result.NO_ENTRIES &&
                         lastResult != TradeExecutor.Result.EXHAUSTED,
                 () -> null));
     }
