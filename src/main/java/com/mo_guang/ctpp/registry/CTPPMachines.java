@@ -61,6 +61,7 @@ public class CTPPMachines {
     }
     public static final MachineDefinition[] MECHANICAL_UPGRADE_BUS = new MachineDefinition[GTValues.TIER_COUNT];
 
+    public static MachineDefinition KINETIC_MARKET;
     public static KineticMachineDefinition[] ELECTRIC_GEAR_BOX_2A;
     public static KineticMachineDefinition[] ELECTRIC_GEAR_BOX_8A;
     public static KineticMachineDefinition[] ELECTRIC_GEAR_BOX_16A;
@@ -153,7 +154,7 @@ public class CTPPMachines {
     private static void registerMarketMachines() {
         // The stress variant is a single machine, so it is registered directly instead of through the tiered helper
         // (which would prefix it with the voltage tier and produce "lv_kinetic_market").
-        REGISTRATE.machine("kinetic_market",
+        KINETIC_MARKET = REGISTRATE.machine("kinetic_market",
                 "应力交易机",
                 id -> new KineticMachineDefinition(id, false, MainConfig.INSTANCE.gtmConfig.marketStressPerRpm)
                         .setFrontRotation(true),
@@ -171,7 +172,9 @@ public class CTPPMachines {
                 .rotationState(RotationState.ALL)
                 .modelProperty(GTMachineModelProperties.IS_ACTIVE, false)
                 .model(createMarketModel(true))
-                .tooltips(market_flavor.translate())
+                .tooltips(market_flavor.translate(),
+                        Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity",
+                                FormattingUtil.formatNumbers(TradingMachine.GOODS_TANK_CAPACITY)))
                 .register();
 
         for (int tier : new int[] { LV, MV }) {
@@ -184,7 +187,13 @@ public class CTPPMachines {
                     .tier(tier)
                     .modelProperty(GTMachineModelProperties.IS_ACTIVE, false)
                     .model(createMarketModel(false))
-                    .tooltips(market_flavor.translate())
+                    .tooltips(market_flavor.translate(),
+                            Component.translatable("gtceu.universal.tooltip.voltage_in",
+                                    FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
+                            Component.translatable("gtceu.universal.tooltip.energy_storage_capacity",
+                                    FormattingUtil.formatNumbers(V[tier] * 64L)),
+                            Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity",
+                                    FormattingUtil.formatNumbers(TradingMachine.GOODS_TANK_CAPACITY)))
                     .register();
         }
     }
