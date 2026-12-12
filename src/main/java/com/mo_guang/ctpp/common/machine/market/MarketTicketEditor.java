@@ -105,6 +105,7 @@ public final class MarketTicketEditor {
     }
 
     private static class Line {
+
         AEKey goods;
         String price = "1";
         String quota = "-1";
@@ -121,6 +122,7 @@ public final class MarketTicketEditor {
     }
 
     private static class Editor {
+
         private final Player player;
         private final HeldItemHolder held;
         private final ModularUI ui;
@@ -131,6 +133,7 @@ public final class MarketTicketEditor {
         private final ItemSample itemSample = new ItemSample();
 
         private class ItemSample extends ItemStackHandler {
+
             ItemSample() {
                 super(1);
             }
@@ -179,7 +182,8 @@ public final class MarketTicketEditor {
                 lines[index] = new Line();
                 refreshSamples();
             });
-            label(8, 68, 87, () -> line().goods instanceof AEFluidKey ? editor_mb.translate() : editor_price.translate());
+            label(8, 68, 87,
+                    () -> line().goods instanceof AEFluidKey ? editor_mb.translate() : editor_price.translate());
             label(99, 68, 89, () -> editor_quota.translate());
             ui.widget(new TextFieldWidget(8, 80, 87, 15, () -> line().price, value -> line().price = value)
                     .setMaxStringLength(19));
