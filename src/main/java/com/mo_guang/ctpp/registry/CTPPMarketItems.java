@@ -39,8 +39,7 @@ public final class CTPPMarketItems {
             .item("market_ticket", MarketTicketItem::new)
             .cnlang("市场单据")
             .lang("Market Ticket")
-            // Vanilla paper stands in until the ticket gets its own art.
-            .model((ctx, prov) -> prov.generated(ctx, prov.mcLoc("item/paper")))
+            .model((ctx, prov) -> prov.generated(ctx, prov.modLoc("item/market_ticket")))
             .register();
 
     static {
