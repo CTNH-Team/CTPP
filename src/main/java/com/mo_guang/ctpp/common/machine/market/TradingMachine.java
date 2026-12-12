@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.TieredEnergyMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IFancyUIMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IInteractedMachine;
+import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
 import com.gregtechceu.gtceu.api.machine.trait.NotifiableFluidTank;
 import com.gregtechceu.gtceu.api.machine.trait.NotifiableItemStackHandler;
 import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
@@ -175,6 +176,11 @@ public class TradingMachine extends TieredEnergyMachine implements IFancyUIMachi
         try {
             tickAutoOutput();
             advanceTrading();
+            boolean active = tradeDebt > 0 || lastResult == TradeExecutor.Result.SUCCESS;
+            var state = getRenderState();
+            if (state.getValue(GTMachineModelProperties.IS_ACTIVE) != active) {
+                setRenderState(state.setValue(GTMachineModelProperties.IS_ACTIVE, active));
+            }
             charging = tradeDebt > 0 && lastResult != TradeExecutor.Result.SUCCESS;
         } finally {
             // Unconditional: the purse was folded into the balance above, so skipping this on any early exit would

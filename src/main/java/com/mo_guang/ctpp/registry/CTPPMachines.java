@@ -48,6 +48,7 @@ import static com.gregtechceu.gtceu.api.GTValues.*;
 import static com.gregtechceu.gtceu.api.GTValues.ALL_TIERS;
 import static com.gregtechceu.gtceu.common.data.machines.GTMachineUtils.*;
 import static com.mo_guang.ctpp.CTPPRegistration.REGISTRATE;
+import static com.mo_guang.ctpp.common.data.model.CTPPMachineModels.createMarketModel;
 import static com.mo_guang.ctpp.common.data.model.CTPPMachineModels.createTieredCustomModel;
 import static com.mo_guang.ctpp.config.ConfigUtils.*;
 import static com.mo_guang.ctpp.registry.CTPPCreativeModeTabs.MACHINE;
@@ -180,16 +181,8 @@ public class CTPPMachines {
                 .onBlockEntityRegister(KineticMachineBlockEntity::onBlockEntityRegister)
                 .itemBuilder(ItemAxisBuilder::addShaft)
                 .rotationState(RotationState.ALL)
-                // Jack's Economy's mechanical exporter model verbatim, retargeted at CTPP's copy of its textures:
-                // a `$` shopfront, a gearbox at the back, and machine casing on the sides.
-                //
-                // The base lives under models/block/market/ rather than models/block/machine/ on purpose: GT's
-                // model loader writes its own wrapper to models/block/machine/<id>, so keeping the hand-written
-                // base out of that path avoids the two trees colliding during processResources.
-                .model((ctx, prov, modelBuilder) -> {
-                    var model = prov.models().getExistingFile(CTPP.id("block/market/kinetic_market"));
-                    modelBuilder.forAllStatesModels(state -> model);
-                })
+                .modelProperty(GTMachineModelProperties.IS_ACTIVE, false)
+                .model(createMarketModel(true))
                 .tooltips(market_trading.translate(), market_trading_tooltip.translate(),
                         market_batch.translate(), market_io_hint.translate())
                 .register();
@@ -202,7 +195,8 @@ public class CTPPMachines {
                     .cnLangValue(VNF[tier] + " 交易机")
                     .rotationState(RotationState.ALL)
                     .tier(tier)
-                    .model(createTieredCustomModel(CTPP.id("block/machine/market")))
+                    .modelProperty(GTMachineModelProperties.IS_ACTIVE, false)
+                    .model(createMarketModel(false))
                     .tooltips(market_trading.translate(), market_trading_tooltip.translate(),
                             market_batch.translate(), market_io_hint.translate())
                     .register();

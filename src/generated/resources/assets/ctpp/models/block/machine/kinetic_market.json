@@ -3,8 +3,18 @@
   "loader": "gtceu:machine",
   "machine": "ctpp:kinetic_market",
   "variants": {
-    "": {
-      "model": "ctpp:block/market/kinetic_market"
+    "active=false": {
+      "model": {
+        "parent": "ctpp:block/market/kinetic_market"
+      }
+    },
+    "active=true": {
+      "model": {
+        "parent": "ctpp:block/market/kinetic_market",
+        "textures": {
+          "face": "ctpp:block/market/exporter_active"
+        }
+      }
     }
   }
 }
