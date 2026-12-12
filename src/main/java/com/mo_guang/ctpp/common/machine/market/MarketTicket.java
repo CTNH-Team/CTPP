@@ -24,6 +24,7 @@ public final class MarketTicket {
     /** Outer tag; keeps the "receite" spelling used by the original design notes. */
     public static final String TAG_RECEIPT = "receite";
     public static final String TAG_ENTRIES = "entries";
+    private static final String TAG_NEXT_ENTRY = "next_entry";
 
     private MarketTicket() {}
 
@@ -79,7 +80,27 @@ public final class MarketTicket {
             list.add(entry.toTag());
         }
         receipt.put(TAG_ENTRIES, list);
+        receipt.remove(TAG_NEXT_ENTRY);
         return stack;
+    }
+
+    /** Reading the cursor must not change the ticket during a readiness probe. */
+    static int nextEntry(ItemStack ticket, int size) {
+        CompoundTag receipt = ticket.getTagElement(TAG_RECEIPT);
+        int next = receipt == null ? 0 : receipt.getInt(TAG_NEXT_ENTRY);
+        return next >= 0 && next < size ? next : 0;
+    }
+
+    static void recordTrade(ItemStack ticket, List<TradeEntry> entries, int index) {
+        TradeEntry entry = entries.get(index);
+        if (entry.remainingTrades() > 0) {
+            var updated = new ArrayList<>(entries);
+            updated.set(index, entry.withRemainingTrades(entry.remainingTrades() - 1));
+            setEntries(ticket, updated);
+        }
+        if (entries.size() > 1) {
+            ticket.getOrCreateTagElement(TAG_RECEIPT).putInt(TAG_NEXT_ENTRY, (index + 1) % entries.size());
+        }
     }
 
     public static ItemStack create(ItemStack ticket, List<TradeEntry> entries) {

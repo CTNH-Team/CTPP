@@ -39,7 +39,12 @@ public final class CTPPMarketItems {
             .item("market_ticket", MarketTicketItem::new)
             .cnlang("市场单据")
             .lang("Market Ticket")
-            .model((ctx, prov) -> prov.generated(ctx, prov.modLoc("item/market_ticket")))
+            .model((ctx, prov) -> {
+                var blank = prov.withExistingParent("market_ticket_blank", prov.mcLoc("item/generated"))
+                        .texture("layer0", prov.modLoc("item/market_ticket_blank"));
+                prov.generated(ctx, prov.modLoc("item/market_ticket")).override()
+                        .predicate(prov.modLoc("blank"), 1.0f).model(blank).end();
+            })
             .register();
 
     static {

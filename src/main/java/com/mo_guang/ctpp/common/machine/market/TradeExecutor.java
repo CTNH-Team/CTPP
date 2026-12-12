@@ -116,7 +116,7 @@ public final class TradeExecutor {
     }
 
     /**
-     * Settles the first ticket line that can trade.
+     * Scans once from the line after the last successful trade, wrapping at the end.
      *
      * @param ticketStack mutated on success; write it back to the originating slot
      * @param goods       the bin trades read from and write to
@@ -153,8 +153,10 @@ public final class TradeExecutor {
         if (entries.isEmpty()) {
             return Attempt.of(Result.NO_ENTRIES, stored);
         }
-        Result last = Result.EXHAUSTED;
-        for (int index = 0; index < entries.size(); index++) {
+        Result blocker = Result.EXHAUSTED;
+        int start = MarketTicket.nextEntry(ticketStack, entries.size());
+        for (int offset = 0; offset < entries.size(); offset++) {
+            int index = (start + offset) % entries.size();
             TradeEntry entry = entries.get(index);
             if (!entry.hasQuotaLeft()) {
                 continue;
@@ -164,16 +166,18 @@ public final class TradeExecutor {
             if (attempt.result() == Result.BLOCKED) {
                 attempt = tryBuy(entry, goods, stored, prices, level, simulate);
             }
-            if (attempt.result() == Result.BLOCKED) {
-                last = Result.BLOCKED;
+            if (!attempt.isSuccess()) {
+                if (blocker == Result.EXHAUSTED || blocker == Result.BLOCKED) {
+                    blocker = attempt.result();
+                }
                 continue;
             }
-            if (attempt.isSuccess() && !simulate) {
-                commitQuota(ticketStack, index, entry);
+            if (!simulate) {
+                MarketTicket.recordTrade(ticketStack, entries, index);
             }
             return attempt;
         }
-        return Attempt.of(last, stored);
+        return Attempt.of(blocker, stored);
     }
 
     /** SELL: goods out, money in. */
@@ -187,10 +191,15 @@ public final class TradeExecutor {
         if (extracted < amount) {
             return Attempt.of(Result.MACHINE_OUT_OF_STOCK, stored);
         }
+        // A custom ticket may already use the full long range. Check before taking the goods.
+        long price = prices.buyPrice(level, entry);
+        if (price <= 0 || stored > Long.MAX_VALUE - price) {
+            return Attempt.of(Result.BLOCKED, stored);
+        }
         if (!simulate) {
             goods.extract(entry.content(), amount, false);
         }
-        return Attempt.of(Result.SUCCESS, stored + prices.buyPrice(level, entry));
+        return Attempt.of(Result.SUCCESS, stored + price);
     }
 
     /** BUY: goods in, money out. Stock space and funds are both checked before anything moves. */
@@ -211,14 +220,5 @@ public final class TradeExecutor {
             goods.insert(entry.content(), amount, false);
         }
         return Attempt.of(Result.SUCCESS, stored - price);
-    }
-
-    /** Decrements the quota; a negative count means unlimited. */
-    private static void commitQuota(ItemStack ticketStack, int index, TradeEntry entry) {
-        int remaining = entry.remainingTrades();
-        if (remaining > 0) {
-            remaining -= 1;
-        }
-        MarketTicket.updateEntry(ticketStack, index, entry.withRemainingTrades(remaining));
     }
 }

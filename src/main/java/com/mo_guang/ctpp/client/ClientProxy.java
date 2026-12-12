@@ -2,6 +2,7 @@ package com.mo_guang.ctpp.client;
 
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
@@ -19,7 +20,10 @@ import com.mo_guang.ctpp.client.renderer.CTPPToolboxCurioRenderer;
 import com.mo_guang.ctpp.client.renderer.CTPPToolboxRenderer;
 import com.mo_guang.ctpp.client.renderer.VoltageTerminalRenderer;
 import com.mo_guang.ctpp.client.toolbox.CTPPToolboxOverlay;
+import com.mo_guang.ctpp.CTPP;
 import com.mo_guang.ctpp.common.CommonProxy;
+import com.mo_guang.ctpp.common.machine.market.MarketTicket;
+import com.mo_guang.ctpp.registry.CTPPMarketItems;
 import com.mo_guang.ctpp.registry.CTPPBlockEntities;
 import com.mo_guang.ctpp.registry.CTPPBlocks;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -50,6 +54,8 @@ public class ClientProxy extends CommonProxy {
     @SubscribeEvent
     public void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            ItemProperties.register(CTPPMarketItems.MARKET_TICKET.get(), CTPP.id("blank"),
+                    (stack, level, entity, seed) -> MarketTicket.getEntries(stack).isEmpty() ? 1.0f : 0.0f);
             PonderIndex.addPlugin(new CTPPPonderPlugin());
             CTPPPartialModels.init();
             SimpleBlockEntityVisualizer.builder(CTPPBlockEntities.GENERATOR_COIL.get())

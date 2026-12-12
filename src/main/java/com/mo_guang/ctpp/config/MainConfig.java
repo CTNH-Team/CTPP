@@ -23,6 +23,11 @@ public class MainConfig {
     @EN("Classic GTM Linkage Machinery Configuration")
     public static Lang configOptionGtmConfig;
 
+    @Key("config.ctpp.option.allowTicketEditing")
+    @CN("是否允许编辑票据")
+    @EN("Allow ticket editing")
+    public static Lang configOptionAllowTicketEditing;
+
     @Key("config.ctpp.option.enableGTMKineticOutputBox")
     @CN("是否启用GTM的应力输出仓")
     @EN("Enable GTM Kinetic Output Box")
@@ -227,6 +232,10 @@ public class MainConfig {
     }
 
     public static class CTNHConfig {
+
+        @Configurable
+        @Configurable.Comment("Allow creative players to edit market tickets in hand")
+        public boolean allowTicketEditing = true;
 
         @Configurable
         @Configurable.Comment("Is CTNH SmashingFactory Enabled?")

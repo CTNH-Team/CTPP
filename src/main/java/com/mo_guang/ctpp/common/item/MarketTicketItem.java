@@ -1,7 +1,15 @@
 package com.mo_guang.ctpp.common.item;
 
+import com.lowdragmc.lowdraglib.gui.factory.HeldItemUIFactory;
+import com.lowdragmc.lowdraglib.gui.modular.IUIHolder;
+import com.lowdragmc.lowdraglib.gui.modular.ModularUI;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -12,22 +20,18 @@ import com.ctnhlang.Category;
 import com.ctnhlang.EN;
 import com.ctnhlang.Prefix;
 import com.mo_guang.ctpp.common.machine.market.MarketTicket;
+import com.mo_guang.ctpp.common.machine.market.MarketTicketEditor;
 import com.mo_guang.ctpp.common.machine.market.TradeEntry;
+import com.mo_guang.ctpp.config.MainConfig;
 import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
 
 import java.util.List;
 
 import javax.annotation.Nullable;
 
-/**
- * The market ticket: a paper slip carrying one or more trade lines in NBT.
- * <p>
- * The item itself is deliberately inert. All behaviour lives in the trading machine, which reads the NBT through
- * {@link MarketTicket}; this class only exists so the slip can be described to the player.
- */
 @Prefix("market")
 @Category("machine")
-public class MarketTicketItem extends Item {
+public class MarketTicketItem extends Item implements IUIHolder.ItemUI {
 
     @CN("空白单据")
     @EN("Blank Ticket")
@@ -43,6 +47,25 @@ public class MarketTicketItem extends Item {
 
     public MarketTicketItem(Properties properties) {
         super(properties.stacksTo(1));
+    }
+
+    public static boolean canEdit(Player player) {
+        return player.isCreative() && MainConfig.INSTANCE.ctnhConfig.allowTicketEditing;
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack ticket = player.getItemInHand(hand);
+        if (!canEdit(player)) return InteractionResultHolder.pass(ticket);
+        if (player instanceof ServerPlayer serverPlayer) {
+            HeldItemUIFactory.INSTANCE.openUI(serverPlayer, hand);
+        }
+        return InteractionResultHolder.sidedSuccess(ticket, level.isClientSide);
+    }
+
+    @Override
+    public ModularUI createUI(Player player, HeldItemUIFactory.HeldItemHolder holder) {
+        return MarketTicketEditor.createEditor(player, holder);
     }
 
     @Override

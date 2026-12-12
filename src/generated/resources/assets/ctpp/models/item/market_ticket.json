@@ -2,5 +2,13 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "ctpp:item/market_ticket"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "ctpp:blank": 1.0
+      },
+      "model": "ctpp:item/market_ticket_blank"
+    }
+  ]
 }

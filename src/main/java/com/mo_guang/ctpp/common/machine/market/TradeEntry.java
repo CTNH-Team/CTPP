@@ -71,6 +71,10 @@ public record TradeEntry(AEKey content, long price, TradeRestriction restriction
 
     /** Human-readable direction, e.g. "仅收购". */
     public Component restrictionName() {
+        return restrictionName(restriction);
+    }
+
+    static Component restrictionName(TradeRestriction restriction) {
         return switch (restriction) {
             case BOTH -> restriction_both.translate();
             case BUY_ONLY -> restriction_buy_only.translate();
