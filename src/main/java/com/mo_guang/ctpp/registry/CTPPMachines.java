@@ -62,6 +62,7 @@ public class CTPPMachines {
     public static final MachineDefinition[] MECHANICAL_UPGRADE_BUS = new MachineDefinition[GTValues.TIER_COUNT];
 
     public static MachineDefinition KINETIC_MARKET;
+    public static final MachineDefinition[] MARKET = new MachineDefinition[GTValues.TIER_COUNT];
     public static KineticMachineDefinition[] ELECTRIC_GEAR_BOX_2A;
     public static KineticMachineDefinition[] ELECTRIC_GEAR_BOX_8A;
     public static KineticMachineDefinition[] ELECTRIC_GEAR_BOX_16A;
@@ -179,7 +180,7 @@ public class CTPPMachines {
 
         for (int tier : new int[] { LV, MV }) {
             final int machineTier = tier;
-            REGISTRATE.machine(VN[tier].toLowerCase(Locale.ROOT) + "_market",
+            MARKET[tier] = REGISTRATE.machine(VN[tier].toLowerCase(Locale.ROOT) + "_market",
                     holder -> new TradingMachine(holder, machineTier))
                     .langValue(VNF[tier] + " Trading Machine")
                     .cnLangValue(VNF[tier] + " 交易机")

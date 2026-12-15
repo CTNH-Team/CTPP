@@ -66,6 +66,28 @@ public class CTPPRecipes {
                 'C', HULL,
                 'D', Items.GLASS_PANE.getDefaultInstance(),
                 'E', SENSOR);
+
+        // Trading machines: glass display and emitter on top, item handling in the middle, fluid pumps below.
+        registerMachineRecipe(provider, false, CTPPMachines.MARKET,
+                "GEG",
+                "RHR",
+                "PCP",
+                'G', GLASS,
+                'E', EMITTER,
+                'R', ROBOT_ARM,
+                'H', HULL,
+                'P', PUMP,
+                'C', CIRCUIT);
+        registerMachineRecipe(provider, false, new MachineDefinition[] { CTPPMachines.KINETIC_MARKET },
+                "GMG",
+                "FAF",
+                "PSP",
+                'G', Items.GLASS.getDefaultInstance(),
+                'M', AllBlocks.MECHANICAL_ARM.asStack(),
+                'F', AllBlocks.ANDESITE_FUNNEL.asStack(),
+                'A', AllBlocks.ANDESITE_CASING.asStack(),
+                'P', AllBlocks.MECHANICAL_PUMP.asStack(),
+                'S', AllBlocks.SHAFT.asStack());
     }
 
     public static void registerMachineRecipe(Consumer<FinishedRecipe> provider, boolean setMaterialInfoData,
