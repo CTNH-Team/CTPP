@@ -96,7 +96,7 @@ public final class TradeExecutor {
         NO_EU,
         /** A kinetic machine has no live, turning Create network. */
         NO_STRESS,
-        /** This line could not trade in either allowed direction. */
+        /** This line's trade is blocked, e.g. its price cannot be settled. */
         BLOCKED;
 
         /** Player-facing description. */
@@ -161,11 +161,10 @@ public final class TradeExecutor {
             if (!entry.hasQuotaLeft()) {
                 continue;
             }
-            // Selling is tried first: it costs stock, not coins.
-            Attempt attempt = trySell(entry, goods, stored, prices, level, simulate);
-            if (attempt.result() == Result.BLOCKED) {
-                attempt = tryBuy(entry, goods, stored, prices, level, simulate);
-            }
+            // A line trades in exactly one direction, so it can never buy back what it just sold.
+            Attempt attempt = entry.restriction().allowsSell() ?
+                    trySell(entry, goods, stored, prices, level, simulate) :
+                    tryBuy(entry, goods, stored, prices, level, simulate);
             if (!attempt.isSuccess()) {
                 if (blocker == Result.EXHAUSTED || blocker == Result.BLOCKED) {
                     blocker = attempt.result();

@@ -40,10 +40,6 @@ public record TradeEntry(AEKey content, long price, TradeRestriction restriction
     @EN("machine sells only")
     private static Lang restriction_sell_only;
 
-    @CN("双向")
-    @EN("both directions")
-    private static Lang restriction_both;
-
     @CN("无限")
     @EN("unlimited")
     private static Lang entry_unlimited;
@@ -76,7 +72,6 @@ public record TradeEntry(AEKey content, long price, TradeRestriction restriction
 
     static Component restrictionName(TradeRestriction restriction) {
         return switch (restriction) {
-            case BOTH -> restriction_both.translate();
             case BUY_ONLY -> restriction_buy_only.translate();
             case SELL_ONLY -> restriction_sell_only.translate();
         };
@@ -134,9 +129,7 @@ public record TradeEntry(AEKey content, long price, TradeRestriction restriction
         CompoundTag tag = new CompoundTag();
         tag.put(TAG_CONTENT, content.toTagGeneric());
         tag.putLong(TAG_COIN, price);
-        if (restriction.getTagName() != null) {
-            tag.putString(TAG_RESTRICTION, restriction.getTagName());
-        }
+        tag.putString(TAG_RESTRICTION, restriction.getTagName());
         tag.putInt(TAG_REMAINING, remainingTrades);
         return tag;
     }

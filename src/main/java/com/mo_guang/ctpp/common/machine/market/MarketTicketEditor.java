@@ -109,7 +109,7 @@ public final class MarketTicketEditor {
         AEKey goods;
         String price = "1";
         String quota = "-1";
-        TradeRestriction direction = TradeRestriction.BOTH;
+        TradeRestriction direction = TradeRestriction.SELL_ONLY;
 
         Line() {}
 
