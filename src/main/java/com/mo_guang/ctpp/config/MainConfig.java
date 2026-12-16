@@ -153,6 +153,11 @@ public class MainConfig {
     @EN("Enable Boom Of Create")
     public static Lang configOptionEnableBoomOfCreate;
 
+    @Key("config.ctpp.option.enableOreWashingPool")
+    @CN("是否启用CTNH的机械洗矿池")
+    @EN("Enable Ore Washing Pool")
+    public static Lang configOptionEnableOreWashingPool;
+
     @Key("config.ctpp.option.clientConfig")
     @CN("客户端配置")
     @EN("Client Configuration")
@@ -278,6 +283,9 @@ public class MainConfig {
         @Configurable
         @Configurable.Comment("Is CTNH BoomOfCreate Enabled?")
         public boolean enableBoomOfCreate = true;
+        @Configurable
+        @Configurable.Comment("Is CTNH OreWashingPool Enabled?")
+        public boolean enableOreWashingPool = true;
     }
 
     public static class ClientConfig {

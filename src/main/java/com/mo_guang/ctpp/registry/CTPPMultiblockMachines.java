@@ -9,6 +9,8 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
+import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
+import com.gregtechceu.gtceu.api.machine.trait.WorkLogic;
 import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.pattern.MultiblockShapeInfo;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
@@ -17,6 +19,8 @@ import com.gregtechceu.gtceu.common.data.GCYMBlocks;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.common.data.models.GTMachineModels;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
@@ -31,10 +35,12 @@ import com.mo_guang.ctpp.CTPPRegistration;
 import com.mo_guang.ctpp.api.CTPPPartAbility;
 import com.mo_guang.ctpp.api.CTPPPredicates;
 import com.mo_guang.ctpp.api.pattern.FactoryStaticBlockPattern;
+import com.mo_guang.ctpp.client.render.OreWashingPoolFluidRender;
 import com.mo_guang.ctpp.common.machine.multiblock.*;
 import com.mo_guang.ctpp.common.machine.multiblock.windmillController.WindMillControlMachine;
 import com.mo_guang.ctpp.util.CommonTooltips;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.Create;
 import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
 
 import java.util.Comparator;
@@ -86,6 +92,24 @@ public class CTPPMultiblockMachines {
             "Electricity consumption gradually decreases during continuous operation, with a minimum of 0.",
             "§aThe Path to Stress Ascension§r" })
     static Lang[] boomOfCreateTooltip;
+
+    @CN({
+            "大型应力水洗矿池，仅处理含副产的水洗/蒸馏水洗矿配方（无副产水洗由鼓风机水洗处理）",
+            "-水池容量 §b16,000 mB§r：每 §b1,000 mB§r 水提供 1 并行，最多 §a16 跨配方并行§r",
+            "-需至少 §e16 RPM§r 且总输入应力 ≥ §e2,048 SU§r；单次洗矿时间仅由转速、洁净度与水质决定（与矿石数量无关）",
+            "-洗矿不消耗水但会降低§b洁净度§r；洁净度越高，洗矿速度与§6副产概率§r越高（蒸馏水更快且副产更高）",
+            "-注水与排水仅在洗矿周期之间进行；§c若持续注水或排水，将阻止机器开始洗矿§r",
+            "-仅在洁净度为 §a100%§r 时排出清水/蒸馏水，否则排出§6污水§r"
+    })
+    @EN({
+            "Large kinetic ore washing basin for byproduct-bearing water/distilled-water ore washing (no-byproduct washing is handled by Create fan splashing)",
+            "-Pool capacity §b16,000 mB§r: each §b1,000 mB§r grants 1 parallel, up to §a16 cross-recipe parallels§r",
+            "-Requires at least §e16 RPM§r and ≥ §e2,048 SU§r; cycle duration depends only on RPM, cleanliness, and water type (independent of ore count)",
+            "-Washing consumes no water but reduces §bcleanliness§r; higher cleanliness boosts speed and §6byproduct chance§r (Distilled Water is faster with higher byproduct bonus)",
+            "-Water fill and drain occur only between cycles; §ccontinuous filling or draining prevents washing from starting§r",
+            "-Drains clean Water/Distilled Water only at §a100%§r cleanliness; otherwise drains §6Sewage§r"
+    })
+    static Lang[] oreWashingPoolTooltip;
 
     public static void init() {}
 
@@ -948,6 +972,75 @@ public class CTPPMultiblockMachines {
             .workableCasingModel(ResourceLocation.tryParse("minecraft:block/stone_bricks"),
                     GTCEu.id("block/multiblock/implosion_compressor"))
             .register();
+    public static final MultiblockMachineDefinition ORE_WASHING_POOL = CTPPRegistration.conditionalRegistration(
+            ctnhEnabled("OreWashingPool"),
+            () -> REGISTRATE.multiblock("ore_washing_pool", OreWashingPoolMachine::new)
+                    .cnLangValue("机械洗矿池")
+                    .langValue("Ore Washing Pool")
+                    .rotationState(RotationState.NON_Y_AXIS)
+                    .allowExtendedFacing(false)
+                    .recipeType(GTRecipeTypes.ORE_WASHER_RECIPES)
+                    .noRecipeModifier()
+                    .appearanceBlock(AllBlocks.COPPER_CASING)
+                    .tooltips(
+                            oreWashingPoolTooltip[0].translate().withStyle(ChatFormatting.GRAY),
+                            oreWashingPoolTooltip[1].translate(),
+                            oreWashingPoolTooltip[2].translate(),
+                            oreWashingPoolTooltip[3].translate(),
+                            oreWashingPoolTooltip[4].translate(),
+                            oreWashingPoolTooltip[5].translate(),
+                            CommonTooltips.INPUT_SPEED.translate().withStyle(ChatFormatting.YELLOW))
+                    .pattern(definition -> FactoryBlockPattern.start()
+                            .aisle("CBBBBBC", "CGGGGGC", "CGGGGGC")
+                            .aisle("BSSSSSB", "G     G", "G     G")
+                            .aisle("BSSSSSB", "G     G", "G     G")
+                            .aisle("BSSSSSB", "G     G", "G     G")
+                            .aisle("BSSSSSB", "G     G", "G     G")
+                            .aisle("BSSSSSB", "G     G", "G     G")
+                            .aisle("CBBBBBC", "CBB@BBC", "CGGGGGC")
+                            .where('C', Predicates.blocks(AllBlocks.COPPER_CASING.get()))
+                            .where('S', Predicates.blocks(CTPPBlocks.STEEL_CASING.get()))
+                            .where('G', Predicates.blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
+                            .where('B', Predicates.blocks(AllBlocks.COPPER_CASING.get()).setMinGlobalLimited(12)
+                                    .or(Predicates.abilities(PartAbility.IMPORT_ITEMS)
+                                            .setMinGlobalLimited(1).setMaxGlobalLimited(4))
+                                    .or(Predicates.abilities(PartAbility.EXPORT_ITEMS)
+                                            .setMinGlobalLimited(1).setMaxGlobalLimited(4))
+                                    .or(Predicates.abilities(PartAbility.IMPORT_FLUIDS)
+                                            .setMinGlobalLimited(1).setMaxGlobalLimited(4))
+                                    .or(Predicates.abilities(PartAbility.EXPORT_FLUIDS)
+                                            .setMinGlobalLimited(1).setMaxGlobalLimited(4))
+                                    .or(Predicates.abilities(CTPPPartAbility.INPUT_KINETIC)
+                                            .setMinGlobalLimited(1).setMaxGlobalLimited(4)))
+                            .where('@', Predicates.controller(Predicates.blocks(definition.get())))
+                            .where(' ', Predicates.air())
+                            .build())
+                    .shapeInfo(definition -> MultiblockShapeInfo.builder()
+                            .aisle("CCCCCCC", "CFI@OEC", "CGGGGGC")
+                            .aisle("CSSSSSC", "G     G", "G     G")
+                            .aisle("CSSSSSC", "G     G", "G     G")
+                            .aisle("CSSSSSC", "G     G", "G     G")
+                            .aisle("CSSSSSC", "G     G", "G     G")
+                            .aisle("CSSSSSC", "G     G", "G     G")
+                            .aisle("CCCKCCC", "CGGGGGC", "CGGGGGC")
+                            .where('C', AllBlocks.COPPER_CASING.get())
+                            .where('S', CTPPBlocks.STEEL_CASING.get())
+                            .where('G', GTBlocks.CASING_TEMPERED_GLASS.get())
+                            .where('F', GTMachines.FLUID_IMPORT_HATCH[GTValues.LV], Direction.NORTH)
+                            .where('I', GTMachines.ITEM_IMPORT_BUS[GTValues.LV], Direction.NORTH)
+                            .where('O', GTMachines.ITEM_EXPORT_BUS[GTValues.LV], Direction.NORTH)
+                            .where('E', GTMachines.FLUID_EXPORT_HATCH[GTValues.LV], Direction.NORTH)
+                            .where('K', CTPPMachines.KINETIC_INPUT_BOX[GTValues.LV], Direction.SOUTH)
+                            .where('@', definition, Direction.NORTH)
+                            .where(' ', Blocks.AIR)
+                            .build())
+                    .hasBER(true)
+                    .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, WorkLogic.Status.IDLE)
+                    .model(GTMachineModels.createWorkableCasingMachineModel(
+                            Create.asResource("block/copper_casing"),
+                            GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+                            .andThen(b -> b.addDynamicRenderer(OreWashingPoolFluidRender::new)))
+                    .register());
     // public static MultiblockMachineDefinition TEST = REGISTRATE.multiblock("test", ComplexRotatingMachine::new)
     // .rotationState(RotationState.ALL)
     // .recipeType(CTPPRecipeTypes.BOOM_OF_CREATE)

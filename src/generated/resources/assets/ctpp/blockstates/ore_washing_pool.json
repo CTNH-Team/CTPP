@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "ctpp:block/machine/ore_washing_pool",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "ctpp:block/machine/ore_washing_pool"
+    },
+    "facing=south": {
+      "model": "ctpp:block/machine/ore_washing_pool",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ctpp:block/machine/ore_washing_pool",
+      "y": 270
+    }
+  }
+}
