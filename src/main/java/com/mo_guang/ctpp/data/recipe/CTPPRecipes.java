@@ -29,6 +29,7 @@ public class CTPPRecipes {
         BigDamRecipes.init(provider);
         ItemRecipes.init(provider);
         KineticSteamTurbineRecipes.init(provider);
+        OreWashingPoolRecipes.init(provider);
         SeaweedFarmRecipes.init(provider);
         SmashingFactoryRecipes.init(provider);
         WindmillControlRecipes.init(provider);

@@ -30,6 +30,7 @@ public class CreateMaterials {
     public static Material CRIMSITE_SLURRY;
     public static Material OCHRUM_SLURRY;
     public static Material VERIDIUM_SLURRY;
+    public static Material SEWAGE;
 
     public static void init() {
         AndesiteAlloy = REGISTRATE.material(CTPP.id("andesite_alloy"))
@@ -120,6 +121,12 @@ public class CreateMaterials {
                 .cnlang("辉绿岩浆液")
                 .liquid()
                 .color(0x43B567)
+                .buildAndRegister();
+
+        SEWAGE = REGISTRATE.material(CTPP.id("sewage"))
+                .cnlang("污水")
+                .liquid()
+                .color(0x5C5336)
                 .buildAndRegister();
     }
 }

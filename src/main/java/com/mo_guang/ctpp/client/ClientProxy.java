@@ -1,5 +1,7 @@
 package com.mo_guang.ctpp.client;
 
+import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderManager;
+
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
@@ -14,7 +16,9 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import com.ctnhlang.CN;
 import com.ctnhlang.EN;
 import com.ctnhlang.Key;
+import com.mo_guang.ctpp.CTPP;
 import com.mo_guang.ctpp.client.ponder.CTPPPonderPlugin;
+import com.mo_guang.ctpp.client.render.OreWashingPoolFluidRender;
 import com.mo_guang.ctpp.client.renderer.CTPPToolboxCurioRenderer;
 import com.mo_guang.ctpp.client.renderer.CTPPToolboxRenderer;
 import com.mo_guang.ctpp.client.renderer.VoltageTerminalRenderer;
@@ -31,6 +35,7 @@ public class ClientProxy extends CommonProxy {
 
     public ClientProxy() {
         super();
+        DynamicRenderManager.register(CTPP.id("ore_washing_pool_fluid"), OreWashingPoolFluidRender.TYPE);
     }
 
     @Key("key.ctpp.open_nearest_toolbox")
