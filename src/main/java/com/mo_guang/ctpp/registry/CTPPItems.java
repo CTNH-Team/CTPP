@@ -5,8 +5,10 @@ import com.gregtechceu.gtceu.api.item.component.FoodStats;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import com.mo_guang.ctpp.common.item.debug.ContraptionDebugToolItem;
@@ -28,6 +30,18 @@ public class CTPPItems {
             .lang("Incomplete Steel Mechanism")
             .register();
     public static ItemEntry<Item> STEEL_MECHANISM = REGISTRATE.item("steel_mechanism", Item::new).cnlang("钢铁构件")
+            .register();
+    public static final ItemEntry<ComponentItem> SEWAGE_BOTTLE = REGISTRATE
+            .item("sewage_bottle", ComponentItem::create)
+            .cnlang("瓶装污水")
+            .lang("Bottled Sewage")
+            .properties(properties -> properties.stacksTo(16))
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.mcLoc("item/potion")))
+            .color(() -> () -> (stack, layer) -> layer == 0 ? 0x5C5336 : -1)
+            .onRegister(item -> item.attachComponents(new FoodStats(new FoodProperties.Builder().alwaysEat()
+                    .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 15 * 20), 1.0F)
+                    .effect(() -> new MobEffectInstance(MobEffects.POISON, 15 * 20), 1.0F)
+                    .build(), true, Items.GLASS_BOTTLE::getDefaultInstance)))
             .register();
     public static ItemEntry<ComponentItem> DOUBLE_BLAZE_CAKE = REGISTRATE
             .item("double_blaze_cake", ComponentItem::create)
