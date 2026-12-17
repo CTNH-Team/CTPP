@@ -8,6 +8,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -41,7 +42,12 @@ public class CTPPItems {
             .onRegister(item -> item.attachComponents(new FoodStats(new FoodProperties.Builder().alwaysEat()
                     .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 15 * 20), 1.0F)
                     .effect(() -> new MobEffectInstance(MobEffects.POISON, 15 * 20), 1.0F)
-                    .build(), true, Items.GLASS_BOTTLE::getDefaultInstance)))
+                    .build(), true, Items.GLASS_BOTTLE::getDefaultInstance) {
+                @Override
+                public int getUseDuration(ItemStack stack) {
+                    return 32;
+                }
+            }))
             .register();
     public static ItemEntry<ComponentItem> DOUBLE_BLAZE_CAKE = REGISTRATE
             .item("double_blaze_cake", ComponentItem::create)
