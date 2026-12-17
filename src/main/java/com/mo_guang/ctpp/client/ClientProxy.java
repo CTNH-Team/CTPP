@@ -3,6 +3,7 @@ package com.mo_guang.ctpp.client;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
@@ -14,15 +15,23 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import com.ctnhlang.CN;
 import com.ctnhlang.EN;
 import com.ctnhlang.Key;
+import com.mo_guang.ctpp.CTPP;
+import com.mo_guang.ctpp.api.IBlockStressValues;
 import com.mo_guang.ctpp.client.ponder.CTPPPonderPlugin;
 import com.mo_guang.ctpp.client.renderer.CTPPToolboxCurioRenderer;
 import com.mo_guang.ctpp.client.renderer.CTPPToolboxRenderer;
 import com.mo_guang.ctpp.client.renderer.VoltageTerminalRenderer;
 import com.mo_guang.ctpp.client.toolbox.CTPPToolboxOverlay;
 import com.mo_guang.ctpp.common.CommonProxy;
+import com.mo_guang.ctpp.common.machine.market.MarketTicket;
 import com.mo_guang.ctpp.registry.CTPPBlockEntities;
 import com.mo_guang.ctpp.registry.CTPPBlocks;
+import com.mo_guang.ctpp.registry.CTPPMachines;
+import com.mo_guang.ctpp.registry.CTPPMarketItems;
 import com.mojang.blaze3d.platform.InputConstants;
+import com.simibubi.create.api.stress.BlockStressValues;
+import com.simibubi.create.foundation.item.KineticStats;
+import com.simibubi.create.foundation.item.TooltipModifier;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
 import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
@@ -50,6 +59,12 @@ public class ClientProxy extends CommonProxy {
     @SubscribeEvent
     public void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            var market = CTPPMachines.KINETIC_MARKET;
+            var block = market.getBlock();
+            BlockStressValues.IMPACTS.register(block, () -> IBlockStressValues.getImpact(block));
+            TooltipModifier.REGISTRY.register(market.getItem(), new KineticStats(block));
+            ItemProperties.register(CTPPMarketItems.MARKET_TICKET.get(), CTPP.id("blank"),
+                    (stack, level, entity, seed) -> MarketTicket.getEntries(stack).isEmpty() ? 1.0f : 0.0f);
             PonderIndex.addPlugin(new CTPPPonderPlugin());
             CTPPPartialModels.init();
             SimpleBlockEntityVisualizer.builder(CTPPBlockEntities.GENERATOR_COIL.get())

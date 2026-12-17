@@ -29,6 +29,8 @@ import com.mo_guang.ctpp.api.CTPPPartAbility;
 import com.mo_guang.ctpp.api.KineticMachineDefinition;
 import com.mo_guang.ctpp.common.block.KineticMachineBlock;
 import com.mo_guang.ctpp.common.blockentity.KineticMachineBlockEntity;
+import com.mo_guang.ctpp.common.machine.market.KineticTradingMachine;
+import com.mo_guang.ctpp.common.machine.market.TradingMachine;
 import com.mo_guang.ctpp.common.machine.multiblock.part.KineticPartMachine;
 import com.mo_guang.ctpp.common.machine.multiblock.part.MechanicalUpgradePartMachine;
 import com.mo_guang.ctpp.common.machine.simple.CarbonBrushesGeneratorMachine;
@@ -46,6 +48,7 @@ import static com.gregtechceu.gtceu.api.GTValues.*;
 import static com.gregtechceu.gtceu.api.GTValues.ALL_TIERS;
 import static com.gregtechceu.gtceu.common.data.machines.GTMachineUtils.*;
 import static com.mo_guang.ctpp.CTPPRegistration.REGISTRATE;
+import static com.mo_guang.ctpp.common.data.model.CTPPMachineModels.createMarketModel;
 import static com.mo_guang.ctpp.common.data.model.CTPPMachineModels.createTieredCustomModel;
 import static com.mo_guang.ctpp.config.ConfigUtils.*;
 import static com.mo_guang.ctpp.registry.CTPPCreativeModeTabs.MACHINE;
@@ -58,6 +61,8 @@ public class CTPPMachines {
     }
     public static final MachineDefinition[] MECHANICAL_UPGRADE_BUS = new MachineDefinition[GTValues.TIER_COUNT];
 
+    public static MachineDefinition KINETIC_MARKET;
+    public static final MachineDefinition[] MARKET = new MachineDefinition[GTValues.TIER_COUNT];
     public static KineticMachineDefinition[] ELECTRIC_GEAR_BOX_2A;
     public static KineticMachineDefinition[] ELECTRIC_GEAR_BOX_8A;
     public static KineticMachineDefinition[] ELECTRIC_GEAR_BOX_16A;
@@ -136,6 +141,63 @@ public class CTPPMachines {
     @CN("输出发电机线圈产生的能量")
     @EN("Energy Output for Generator Coil")
     static Lang carbon_brushes;
+
+    @CN("§7老实造产线，很枯燥吧")
+    @EN("§7Building production lines the honest way gets boring, huh?")
+    static Lang market_flavor;
+
+    /**
+     * Registers the three trading machines: stress-driven, LV and MV.
+     * <p>
+     * The stress variant uses the kinetic block family so Create can drive it; the two electric variants use the
+     * plain tiered hull. All three share one class, so only the block/energy plumbing differs.
+     */
+    private static void registerMarketMachines() {
+        // The stress variant is a single machine, so it is registered directly instead of through the tiered helper
+        // (which would prefix it with the voltage tier and produce "lv_kinetic_market").
+        KINETIC_MARKET = REGISTRATE.machine("kinetic_market",
+                "应力交易机",
+                id -> new KineticMachineDefinition(id, false, MainConfig.INSTANCE.gtmConfig.marketStressPerRpm)
+                        .setFrontRotation(true),
+                holder -> new KineticTradingMachine(holder),
+                KineticMachineBlock::new,
+                MetaMachineItem::new,
+                KineticMachineBlockEntity::create)
+                .cnLangValue("应力交易机")
+                .langValue("Kinetic Trading Machine")
+                .tier(LV)
+                .blockProp(BlockBehaviour.Properties::noOcclusion)
+                .hasBER(false)
+                .onBlockEntityRegister(KineticMachineBlockEntity::onBlockEntityRegister)
+                .itemBuilder(ItemAxisBuilder::addShaft)
+                .rotationState(RotationState.ALL)
+                .modelProperty(GTMachineModelProperties.IS_ACTIVE, false)
+                .model(createMarketModel(true))
+                .tooltips(market_flavor.translate(),
+                        Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity",
+                                FormattingUtil.formatNumbers(TradingMachine.GOODS_TANK_CAPACITY)))
+                .register();
+
+        for (int tier : new int[] { LV, MV }) {
+            final int machineTier = tier;
+            MARKET[tier] = REGISTRATE.machine(VN[tier].toLowerCase(Locale.ROOT) + "_market",
+                    holder -> new TradingMachine(holder, machineTier))
+                    .langValue(VNF[tier] + " Trading Machine")
+                    .cnLangValue(VNF[tier] + " 交易机")
+                    .rotationState(RotationState.ALL)
+                    .tier(tier)
+                    .modelProperty(GTMachineModelProperties.IS_ACTIVE, false)
+                    .model(createMarketModel(false))
+                    .tooltips(market_flavor.translate(),
+                            Component.translatable("gtceu.universal.tooltip.voltage_in",
+                                    FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
+                            Component.translatable("gtceu.universal.tooltip.energy_storage_capacity",
+                                    FormattingUtil.formatNumbers(V[tier] * 64L)),
+                            Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity",
+                                    FormattingUtil.formatNumbers(TradingMachine.GOODS_TANK_CAPACITY)))
+                    .register();
+        }
+    }
 
     @CN("§e最大输出电流§r %sA")
     @EN("§eMax Output Amperage:§r %sA")
@@ -222,6 +284,8 @@ public class CTPPMachines {
                         .tier(tier)
                         .register(),
                 ALL_TIERS);
+
+        registerMarketMachines();
 
         CARBON_BRUSHES = REGISTRATE.machine("carbon_brushes",
                 "碳刷",

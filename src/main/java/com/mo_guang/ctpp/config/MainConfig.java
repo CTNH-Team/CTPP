@@ -23,6 +23,11 @@ public class MainConfig {
     @EN("Classic GTM Linkage Machinery Configuration")
     public static Lang configOptionGtmConfig;
 
+    @Key("config.ctpp.option.allowTicketEditing")
+    @CN("是否允许编辑票据")
+    @EN("Allow ticket editing")
+    public static Lang configOptionAllowTicketEditing;
+
     @Key("config.ctpp.option.enableGTMKineticOutputBox")
     @CN("是否启用GTM的应力输出仓")
     @EN("Enable GTM Kinetic Output Box")
@@ -220,9 +225,17 @@ public class MainConfig {
         @Configurable.Comment("Electric Gearbox's RPM per amp (1~256)")
         @Configurable.Range(min = 1, max = 256)
         public int electricGearBoxRpmPerAmp = 16;
+        @Configurable
+        @Configurable.Comment("Stress per RPM applied to the Create network by the Kinetic Trading Machine (0~1024)")
+        @Configurable.DecimalRange(min = 0.0, max = 1024.0)
+        public float marketStressPerRpm = 64.0f;
     }
 
     public static class CTNHConfig {
+
+        @Configurable
+        @Configurable.Comment("Allow creative players to edit market tickets in hand")
+        public boolean allowTicketEditing = true;
 
         @Configurable
         @Configurable.Comment("Is CTNH SmashingFactory Enabled?")

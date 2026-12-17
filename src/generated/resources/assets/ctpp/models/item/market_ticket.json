@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "ctpp:item/market_ticket_blank",
+      "predicate": {
+        "ctpp:blank": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "ctpp:item/market_ticket"
+  }
+}
