@@ -43,8 +43,9 @@ public final class OreWashingPoolRecipeLogic extends CrossParallelRecipeLogic {
         if (!controller.speedConsistent) return sameSpeedRequired.translate();
         if (Math.abs(controller.speed) < MIN_RPM)
             return insufficientRpm.translate(FormattingUtil.formatNumbers(MIN_RPM));
-        if (controller.getTotalInputStress() < REQUIRED_STRESS)
-            return insufficientStress.translate(FormattingUtil.formatNumbers(REQUIRED_STRESS));
+        float requiredStress = controller.requiredStress();
+        if (controller.getTotalInputStress() < requiredStress)
+            return insufficientStress.translate(FormattingUtil.formatNumbers(requiredStress));
         return null;
     }
 
@@ -117,7 +118,7 @@ public final class OreWashingPoolRecipeLogic extends CrossParallelRecipeLogic {
         recipe.parallels = count;
         recipe.multiplyInputs(count);
         recipe.multiplyOutputs(count);
-        if (mergedRecipe == null) recipe.inputs.add(StressRecipeCapability.CAP, REQUIRED_STRESS);
+        if (mergedRecipe == null) recipe.inputs.add(StressRecipeCapability.CAP, controller.requiredStress());
         if (group.getOutputVoid().test(ItemRecipeCapability.CAP)) {
             var input = RecipeHelper.handleRecipe(group, recipe, IO.IN, recipe.inputs, true);
             return input.isSuccess() ? RecipeHelper.matchTickRecipe(group, recipe) : input;

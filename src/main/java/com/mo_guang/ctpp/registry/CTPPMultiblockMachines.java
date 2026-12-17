@@ -96,7 +96,7 @@ public class CTPPMultiblockMachines {
     @CN({
             "大型应力水洗矿池，仅处理含副产的水洗/蒸馏水洗矿配方（无副产水洗由鼓风机水洗处理）",
             "-水池容量 §b16,000 mB§r：每 §b1,000 mB§r 水提供 1 并行，最多 §a16 跨配方并行§r",
-            "-需至少 §e16 RPM§r 且总输入应力 ≥ §e2,048 SU§r；单次洗矿时间仅由转速、洁净度与水质决定（与矿石数量无关）",
+            "-最低 §e16 RPM§r（§e2,048 SU§r），每提高 1 RPM 需增加 §e128 SU§r；单次洗矿时间仅由转速、洁净度与水质决定（与矿石数量无关）",
             "-洗矿不消耗水但会降低§b洁净度§r；洁净度越高，洗矿速度与§6副产概率§r越高（蒸馏水更快且副产更高）",
             "-注水与排水仅在洗矿周期之间进行；§c若持续注水或排水，将阻止机器开始洗矿§r",
             "-仅在洁净度为 §a100%§r 时排出清水/蒸馏水，否则排出§6污水§r"
@@ -104,7 +104,7 @@ public class CTPPMultiblockMachines {
     @EN({
             "Large kinetic ore washing basin for byproduct-bearing water/distilled-water ore washing (no-byproduct washing is handled by Create fan splashing)",
             "-Pool capacity §b16,000 mB§r: each §b1,000 mB§r grants 1 parallel, up to §a16 cross-recipe parallels§r",
-            "-Requires at least §e16 RPM§r and ≥ §e2,048 SU§r; cycle duration depends only on RPM, cleanliness, and water type (independent of ore count)",
+            "-Requires §e2,048 SU§r at the minimum §e16 RPM§r, plus §e128 SU§r per additional RPM; cycle duration depends only on RPM, cleanliness, and water type (independent of ore count)",
             "-Washing consumes no water but reduces §bcleanliness§r; higher cleanliness boosts speed and §6byproduct chance§r (Distilled Water is faster with higher byproduct bonus)",
             "-Water fill and drain occur only between cycles; §ccontinuous filling or draining prevents washing from starting§r",
             "-Drains clean Water/Distilled Water only at §a100%§r cleanliness; otherwise drains §6Sewage§r"

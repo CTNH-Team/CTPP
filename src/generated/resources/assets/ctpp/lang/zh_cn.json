@@ -162,7 +162,7 @@
   "ctpp.ctppmultiblockmachines.kineticsteamturbinetooltip.3": "运行效率会获得1 + (机械等级/(机械等级 + 1))的效率加成",
   "ctpp.ctppmultiblockmachines.orewashingpooltooltip.0": "大型应力水洗矿池，仅处理含副产的水洗/蒸馏水洗矿配方（无副产水洗由鼓风机水洗处理）",
   "ctpp.ctppmultiblockmachines.orewashingpooltooltip.1": "-水池容量 §b16,000 mB§r：每 §b1,000 mB§r 水提供 1 并行，最多 §a16 跨配方并行§r",
-  "ctpp.ctppmultiblockmachines.orewashingpooltooltip.2": "-需至少 §e16 RPM§r 且总输入应力 ≥ §e2,048 SU§r；单次洗矿时间仅由转速、洁净度与水质决定（与矿石数量无关）",
+  "ctpp.ctppmultiblockmachines.orewashingpooltooltip.2": "-最低 §e16 RPM§r（§e2,048 SU§r），每提高 1 RPM 需增加 §e128 SU§r；单次洗矿时间仅由转速、洁净度与水质决定（与矿石数量无关）",
   "ctpp.ctppmultiblockmachines.orewashingpooltooltip.3": "-洗矿不消耗水但会降低§b洁净度§r；洁净度越高，洗矿速度与§6副产概率§r越高（蒸馏水更快且副产更高）",
   "ctpp.ctppmultiblockmachines.orewashingpooltooltip.4": "-注水与排水仅在洗矿周期之间进行；§c若持续注水或排水，将阻止机器开始洗矿§r",
   "ctpp.ctppmultiblockmachines.orewashingpooltooltip.5": "-仅在洁净度为 §a100%§r 时排出清水/蒸馏水，否则排出§6污水§r",

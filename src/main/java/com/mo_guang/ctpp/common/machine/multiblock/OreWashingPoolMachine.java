@@ -25,7 +25,7 @@ public class OreWashingPoolMachine extends KineticWorkableMultiblockMachine {
     public static final int MAX_CLEANLINESS = 10_000; // 100.00%
     public static final int TRANSFER_RATE_PER_TICK = 1_000;
     public static final float MIN_RPM = 16.0f;
-    public static final float REQUIRED_STRESS = 2048.0f; // 1x LV Kinetic Input Box at 16 RPM = 2048 SU
+    private static final float REQUIRED_TORQUE = 128.0f;
 
     @CN("无")
     @EN("Empty")
@@ -112,6 +112,10 @@ public class OreWashingPoolMachine extends KineticWorkableMultiblockMachine {
         onChanged();
     }
 
+    float requiredStress() {
+        return REQUIRED_TORQUE * Math.max(MIN_RPM, Math.abs(speed));
+    }
+
     int cycleTicks(WashingPoolTrait pool) {
         double base = pool.distilled() ? 100 : 200;
         return Math.max(10,
@@ -136,6 +140,6 @@ public class OreWashingPoolMachine extends KineticWorkableMultiblockMachine {
         pool.describe(text::add);
         int ticks = cycleTicks(pool);
         text.add(rpmAndDurationInfo.translate(decimal(Math.abs(speed)), decimal(ticks / 20.0), ticks));
-        text.add(requiredStressInfo.translate(FormattingUtil.formatNumbers(REQUIRED_STRESS)));
+        text.add(requiredStressInfo.translate(FormattingUtil.formatNumbers(requiredStress())));
     }
 }

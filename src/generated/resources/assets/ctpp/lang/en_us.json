@@ -161,7 +161,7 @@
   "ctpp.ctppmultiblockmachines.kineticsteamturbinetooltip.3": "Running efficiency will gain an addition of (1 + tier/(tier + 1))",
   "ctpp.ctppmultiblockmachines.orewashingpooltooltip.0": "Large kinetic ore washing basin for byproduct-bearing water/distilled-water ore washing (no-byproduct washing is handled by Create fan splashing)",
   "ctpp.ctppmultiblockmachines.orewashingpooltooltip.1": "-Pool capacity §b16,000 mB§r: each §b1,000 mB§r grants 1 parallel, up to §a16 cross-recipe parallels§r",
-  "ctpp.ctppmultiblockmachines.orewashingpooltooltip.2": "-Requires at least §e16 RPM§r and ≥ §e2,048 SU§r; cycle duration depends only on RPM, cleanliness, and water type (independent of ore count)",
+  "ctpp.ctppmultiblockmachines.orewashingpooltooltip.2": "-Requires §e2,048 SU§r at the minimum §e16 RPM§r, plus §e128 SU§r per additional RPM; cycle duration depends only on RPM, cleanliness, and water type (independent of ore count)",
   "ctpp.ctppmultiblockmachines.orewashingpooltooltip.3": "-Washing consumes no water but reduces §bcleanliness§r; higher cleanliness boosts speed and §6byproduct chance§r (Distilled Water is faster with higher byproduct bonus)",
   "ctpp.ctppmultiblockmachines.orewashingpooltooltip.4": "-Water fill and drain occur only between cycles; §ccontinuous filling or draining prevents washing from starting§r",
   "ctpp.ctppmultiblockmachines.orewashingpooltooltip.5": "-Drains clean Water/Distilled Water only at §a100%§r cleanliness; otherwise drains §6Sewage§r",
