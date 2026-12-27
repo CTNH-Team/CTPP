@@ -40,6 +40,8 @@ public class ClientProxy extends CommonProxy {
 
     public ClientProxy() {
         super();
+        // Flywheel 在 RegisterAdditional 时收集部件模型，可能早于客户端 setup 队列执行。
+        CTPPPartialModels.init();
     }
 
     @Key("key.ctpp.open_nearest_toolbox")
@@ -66,7 +68,6 @@ public class ClientProxy extends CommonProxy {
             ItemProperties.register(CTPPMarketItems.MARKET_TICKET.get(), CTPP.id("blank"),
                     (stack, level, entity, seed) -> MarketTicket.getEntries(stack).isEmpty() ? 1.0f : 0.0f);
             PonderIndex.addPlugin(new CTPPPonderPlugin());
-            CTPPPartialModels.init();
             SimpleBlockEntityVisualizer.builder(CTPPBlockEntities.GENERATOR_COIL.get())
                     .factory(GeneratorCoilVisual::new)
                     .skipVanillaRender(be -> true)
