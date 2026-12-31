@@ -47,8 +47,10 @@ public final class ElectricArmRenderer implements BlockEntityRenderer<BlockEntit
         var arm = (ElectricArmMachine) be.getMetaMachine();
         boolean inverted = arm.getFrontFacing() == Direction.DOWN;
         var models = MODELS.get(arm.getTier());
-        var angles = arm.animation.pose(pt);
-        ItemStack item = arm.animation.item(pt);
+        var controller = arm.transfer.controller();
+        var frame = controller == null ? null : controller.armFrame(arm, pt);
+        var angles = frame == null ? arm.animation.pose(pt) : frame.pose();
+        ItemStack item = frame == null ? arm.animation.item(pt) : frame.item();
         var local = new PoseStack();
         var transform = TransformStack.of(local);
         var builder = buffers.getBuffer(RenderType.solid());

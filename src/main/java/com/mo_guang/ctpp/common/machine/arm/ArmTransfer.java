@@ -2,6 +2,7 @@ package com.mo_guang.ctpp.common.machine.arm;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
 import com.gregtechceu.gtceu.api.machine.trait.MachineTrait;
 
 import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
@@ -26,6 +27,34 @@ import static com.gregtechceu.gtceu.common.cover.data.TransferMode.*;
 import static com.mo_guang.ctpp.common.machine.arm.ArmTarget.MAX_AMOUNT;
 
 public final class ArmTransfer extends MachineTrait {
+
+    /** A formed multiblock may drive the arm without changing its standalone target list. */
+    public interface Controller extends IMultiController {
+
+        ArmAnimation.Frame armFrame(ElectricArmMachine arm, float partialTick);
+    }
+
+    private Controller controller;
+
+    public void attachController(Controller owner) {
+        if (controller == owner) return;
+        controller = owner;
+        if (!arm.isRemote()) reset();
+    }
+
+    public void detachController(Controller owner) {
+        if (controller == owner) controller = null;
+    }
+
+    public Controller controller() {
+        if (controller != null && (controller.self().isInValid() || !controller.isFormed())) controller = null;
+        return controller;
+    }
+
+    @Override
+    public void onMachineUnload() {
+        controller = null;
+    }
 
     private final ElectricArmMachine arm;
     private final Map<BlockPos, ArmTarget> targets = new LinkedHashMap<>();
@@ -141,6 +170,7 @@ public final class ArmTransfer extends MachineTrait {
     }
 
     private void tick() {
+        if (controller() != null) return;
         long cost = GTValues.V[arm.getTier()];
         if (size < 2 || arm.energyContainer.getEnergyStored() < cost ||
                 arm.getLevel().hasNeighborSignal(arm.getPos())) {

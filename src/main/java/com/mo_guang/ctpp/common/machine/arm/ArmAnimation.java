@@ -1,25 +1,37 @@
 package com.mo_guang.ctpp.common.machine.arm;
 
 import net.createmod.catnip.math.AngleHelper;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 
 import com.mo_guang.ctpp.mixin.create.ArmAngleTargetAccessor;
+import com.simibubi.create.content.kinetics.mechanicalArm.ArmAngleTarget;
 
 /** Client-side joint poses. Keep the last rendered stroke independent of the server's next transfer plan. */
 public final class ArmAnimation {
 
+    public record Frame(Pose pose, ItemStack item) {}
+
     public record Pose(float base, float lower, float upper, float head) {
 
-        private static final Pose REST = new Pose(0, 135, 45, 0);
+        public static final Pose REST = new Pose(0, 135, 45, 0);
+
+        public static Pose target(BlockPos origin, Vec3 point, Direction approach, boolean inverted) {
+            return fromAngles(new ArmAngleTarget(origin, point, approach, inverted));
+        }
 
         private static Pose target(ElectricArmMachine arm, CompoundTag tag, Pose fallback) {
             var point = ArmTarget.load(tag).resolve(arm.getLevel(), arm.getPos());
             if (point == null) return fallback.folded();
-            var angles = (ArmAngleTargetAccessor) point.getTargetAngles(arm.getPos(),
-                    arm.getFrontFacing() == Direction.DOWN);
+            return fromAngles(point.getTargetAngles(arm.getPos(), arm.getFrontFacing() == Direction.DOWN));
+        }
+
+        private static Pose fromAngles(ArmAngleTarget target) {
+            var angles = (ArmAngleTargetAccessor) target;
             return new Pose(angles.ctpp$base(), angles.ctpp$lower(), angles.ctpp$upper(),
                     Mth.wrapDegrees(angles.ctpp$head()));
         }
@@ -28,7 +40,7 @@ public final class ArmAnimation {
             return new Pose(base, REST.lower, REST.upper, REST.head);
         }
 
-        private Pose lerp(Pose to, float t) {
+        public Pose lerp(Pose to, float t) {
             return new Pose(AngleHelper.angleLerp(t, base, to.base), Mth.lerp(t, lower, to.lower),
                     Mth.lerp(t, upper, to.upper), AngleHelper.angleLerp(t, head, to.head));
         }
