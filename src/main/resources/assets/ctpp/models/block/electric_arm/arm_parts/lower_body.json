@@ -1,0 +1,19 @@
+{
+  "credit": "Made with Blockbench",
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "texture_size": [48, 48],
+  "elements": [
+    {
+      "name": "Arm 1",
+      "from": [-1.5, -2.5, -15],
+      "to": [1.5, 2.5, 1],
+      "faces": {
+        "east": {"uv": [3, 0, 1.33333, 5.33333], "rotation": 90, "texture": "#tier"},
+        "west": {"uv": [1.33333, 0, 3, 5.33333], "rotation": 270, "texture": "#tier"},
+        "up": {"uv": [0, 0, 1, 5.33333], "texture": "#tier"},
+        "down": {"uv": [0, 0, 1, 5.33333], "rotation": 180, "texture": "#tier"}
+      }
+    }
+  ]
+}

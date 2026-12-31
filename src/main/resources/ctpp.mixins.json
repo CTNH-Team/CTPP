@@ -27,6 +27,7 @@
     "gtm.GTToolTypeMixin"
   ],
   "client": [
+    "create.ArmAngleTargetAccessor",
     "create.AllCreatePonderScenesMixin",
     "create.ToolboxHandlerClientMixin",
     "create.fix.DeployerApplicationRecipeMixin",

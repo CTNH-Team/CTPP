@@ -1,0 +1,7 @@
+{
+  "parent": "ctpp:block/electric_arm/arm_parts/upper_body",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/opv/bottom",
+    "tier": "ctpp:block/electric_arm/arm_opv"
+  }
+}

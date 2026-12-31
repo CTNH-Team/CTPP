@@ -20,6 +20,7 @@ import com.mo_guang.ctpp.api.IBlockStressValues;
 import com.mo_guang.ctpp.client.ponder.CTPPPonderPlugin;
 import com.mo_guang.ctpp.client.renderer.CTPPToolboxCurioRenderer;
 import com.mo_guang.ctpp.client.renderer.CTPPToolboxRenderer;
+import com.mo_guang.ctpp.client.renderer.ElectricArmRenderer;
 import com.mo_guang.ctpp.client.renderer.VoltageTerminalRenderer;
 import com.mo_guang.ctpp.client.toolbox.CTPPToolboxOverlay;
 import com.mo_guang.ctpp.common.CommonProxy;
@@ -42,6 +43,7 @@ public class ClientProxy extends CommonProxy {
         super();
         // Flywheel 在 RegisterAdditional 时收集部件模型，可能早于客户端 setup 队列执行。
         CTPPPartialModels.init();
+        ElectricArmRenderer.init();
     }
 
     @Key("key.ctpp.open_nearest_toolbox")
@@ -62,6 +64,10 @@ public class ClientProxy extends CommonProxy {
     public void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             var market = CTPPMachines.KINETIC_MARKET;
+            for (var arm : CTPPMachines.ELECTRIC_ARM) {
+                if (arm != null)
+                    BlockEntityRenderers.register(arm.getBlockEntityType(), ctx -> new ElectricArmRenderer());
+            }
             var block = market.getBlock();
             BlockStressValues.IMPACTS.register(block, () -> IBlockStressValues.getImpact(block));
             TooltipModifier.REGISTRY.register(market.getItem(), new KineticStats(block));

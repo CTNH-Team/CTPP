@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.common.network.GTNetwork;
 
 import net.minecraftforge.network.NetworkDirection;
 
+import com.mo_guang.ctpp.network.packet.ArmTargetActionPacket;
 import com.mo_guang.ctpp.network.packet.CTPPTerminalCancelWireSelectionPacket;
 import com.mo_guang.ctpp.network.packet.CTPPTerminalWireSelectionPacket;
 import com.mo_guang.ctpp.network.packet.CTPPToolboxActionPacket;
@@ -13,6 +14,7 @@ import com.mo_guang.ctpp.network.packet.CTPPToolboxOpenNearestPacket;
 import com.mo_guang.ctpp.network.packet.CTPPToolboxSnapshotPacket;
 import com.mo_guang.ctpp.network.packet.CTPPToolboxSnapshotRequestPacket;
 import com.mo_guang.ctpp.network.packet.DelEmitterBeamPacket;
+import com.mo_guang.ctpp.network.packet.OpenArmPacket;
 import com.mo_guang.ctpp.network.packet.PickEmitterPacket;
 import com.mo_guang.ctpp.network.packet.SetEmitterBeamPacket;
 
@@ -42,5 +44,7 @@ public final class CTPPNetwork {
         GTNetwork.register(DelEmitterBeamPacket.class, DelEmitterBeamPacket::new,
                 NetworkDirection.PLAY_TO_CLIENT);
         GTNetwork.register(PickEmitterPacket.class, PickEmitterPacket::new, NetworkDirection.PLAY_TO_SERVER);
+        GTNetwork.register(OpenArmPacket.class, OpenArmPacket::new, NetworkDirection.PLAY_TO_CLIENT);
+        GTNetwork.register(ArmTargetActionPacket.class, ArmTargetActionPacket::decode, NetworkDirection.PLAY_TO_SERVER);
     }
 }

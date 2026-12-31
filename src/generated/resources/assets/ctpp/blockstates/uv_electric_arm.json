@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "ctpp:block/electric_arm/uv/block",
+      "x": 180
+    },
+    "facing=up": {
+      "model": "ctpp:block/electric_arm/uv/block"
+    }
+  }
+}

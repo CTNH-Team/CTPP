@@ -1,0 +1,45 @@
+{
+  "credit": "Made with Blockbench",
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "texture_size": [48, 48],
+  "elements": [
+    {
+      "name": "Joint 4",
+      "from": [-2.5, -3, -3],
+      "to": [2.5, 3, 3],
+      "faces": {
+        "north": {"uv": [3.33333, 2.33333, 5.33333, 4], "rotation": 90, "texture": "#tier"},
+        "east": {"uv": [3.33333, 0, 5.33333, 2], "texture": "#tier"},
+        "south": {"uv": [5.33333, 2.33333, 3.33333, 4], "rotation": 90, "texture": "#tier"},
+        "west": {"uv": [3.33333, 0, 5.33333, 2], "texture": "#tier"},
+        "up": {"uv": [5.33333, 2.33333, 3.33333, 4], "rotation": 90, "texture": "#tier"},
+        "down": {"uv": [3.33333, 2.33333, 5.33333, 4], "rotation": 90, "texture": "#tier"}
+      }
+    },
+    {
+      "from": [-3, -3, -5],
+      "to": [3, 3, -3],
+      "faces": {
+        "north": {"uv": [5.66667, 0, 7.66667, 2], "texture": "#tier"},
+        "east": {"uv": [8, 0, 8.66667, 2], "texture": "#tier"},
+        "south": {"uv": [5.66667, 0, 7.66667, 2], "texture": "#tier"},
+        "west": {"uv": [8.66667, 0, 8, 2], "texture": "#tier"},
+        "up": {"uv": [8.66667, 0, 8, 2], "rotation": 90, "texture": "#tier"},
+        "down": {"uv": [8, 0, 8.66667, 2], "rotation": 90, "texture": "#tier"}
+      }
+    },
+    {
+      "from": [-1, -4.5, -6],
+      "to": [1, 4.5, -4],
+      "faces": {
+        "north": {"uv": [11, 0, 11.66667, 3], "texture": "#tier"},
+        "east": {"uv": [11, 0, 11.66667, 3], "texture": "#tier"},
+        "south": {"uv": [11, 0, 11.66667, 3], "texture": "#tier"},
+        "west": {"uv": [11, 0, 11.66667, 3], "texture": "#tier"},
+        "up": {"uv": [11, 3.33333, 11.66667, 4], "texture": "#tier"},
+        "down": {"uv": [11, 3.33333, 11.66667, 4], "rotation": 90, "texture": "#tier"}
+      }
+    }
+  ]
+}

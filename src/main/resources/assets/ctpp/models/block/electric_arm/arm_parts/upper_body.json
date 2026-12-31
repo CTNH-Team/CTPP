@@ -1,0 +1,34 @@
+{
+  "credit": "Made with Blockbench",
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "texture_size": [48, 48],
+  "elements": [
+    {
+      "name": "Joint 2",
+      "from": [-2.5, -3, -3],
+      "to": [2.5, 3, 3],
+      "faces": {
+        "north": {"uv": [3.33333, 2.33333, 5.33333, 4], "rotation": 90, "texture": "#tier"},
+        "east": {"uv": [3.33333, 0, 5.33333, 2], "texture": "#tier"},
+        "south": {"uv": [5.33333, 2.33333, 3.33333, 4], "rotation": 90, "texture": "#tier"},
+        "west": {"uv": [3.33333, 0, 5.33333, 2], "texture": "#tier"},
+        "up": {"uv": [5.33333, 2.33333, 3.33333, 4], "rotation": 90, "texture": "#tier"},
+        "down": {"uv": [3.33333, 2.33333, 5.33333, 4], "rotation": 90, "texture": "#tier"}
+      }
+    },
+    {
+      "name": "Arm 2",
+      "from": [-3.5, -2, -15],
+      "to": [3.5, 2, 0],
+      "faces": {
+        "north": {"uv": [13.66667, 10.66667, 16, 9.33333], "texture": "#tier"},
+        "east": {"uv": [12, 11, 13.33333, 16], "rotation": 90, "texture": "#tier"},
+        "south": {"uv": [13.66667, 10.66667, 16, 9.33333], "texture": "#tier"},
+        "west": {"uv": [12, 11, 13.33333, 16], "rotation": 270, "texture": "#tier"},
+        "up": {"uv": [13.66667, 11, 16, 16], "texture": "#tier"},
+        "down": {"uv": [13.66667, 11, 16, 16], "texture": "#tier"}
+      }
+    }
+  ]
+}

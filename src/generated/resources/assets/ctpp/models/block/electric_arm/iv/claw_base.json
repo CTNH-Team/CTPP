@@ -1,0 +1,7 @@
+{
+  "parent": "ctpp:block/electric_arm/arm_parts/claw_base",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/iv/bottom",
+    "tier": "ctpp:block/electric_arm/arm_iv"
+  }
+}

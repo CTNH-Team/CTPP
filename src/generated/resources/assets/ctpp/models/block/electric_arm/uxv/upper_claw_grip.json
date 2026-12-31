@@ -1,0 +1,7 @@
+{
+  "parent": "ctpp:block/electric_arm/arm_parts/upper_claw_grip",
+  "textures": {
+    "particle": "gtceu:block/casings/voltage/uxv/bottom",
+    "tier": "ctpp:block/electric_arm/arm_uxv"
+  }
+}

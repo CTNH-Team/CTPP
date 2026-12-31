@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
+import com.gregtechceu.gtceu.common.data.GTCovers;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 
@@ -27,8 +28,13 @@ import com.mo_guang.ctpp.CTPP;
 import com.mo_guang.ctpp.CTPPRegistration;
 import com.mo_guang.ctpp.api.CTPPPartAbility;
 import com.mo_guang.ctpp.api.KineticMachineDefinition;
+import com.mo_guang.ctpp.common.block.ElectricArmBlock;
 import com.mo_guang.ctpp.common.block.KineticMachineBlock;
+import com.mo_guang.ctpp.common.blockentity.ElectricArmBlockEntity;
 import com.mo_guang.ctpp.common.blockentity.KineticMachineBlockEntity;
+import com.mo_guang.ctpp.common.data.model.CTPPMachineModels;
+import com.mo_guang.ctpp.common.machine.arm.ArmTerminal;
+import com.mo_guang.ctpp.common.machine.arm.ElectricArmMachine;
 import com.mo_guang.ctpp.common.machine.market.KineticTradingMachine;
 import com.mo_guang.ctpp.common.machine.market.TradingMachine;
 import com.mo_guang.ctpp.common.machine.multiblock.part.KineticPartMachine;
@@ -74,6 +80,7 @@ public class CTPPMachines {
     public static KineticMachineDefinition[] KINETIC_OUTPUT_BOX;
     public static KineticMachineDefinition CARBON_BRUSHES;
     public static MachineDefinition[] PLACEABLE_EMITTER;
+    public static final MachineDefinition[] ELECTRIC_ARM = new MachineDefinition[TIER_COUNT];
 
     public static KineticMachineDefinition[] registerElectricGearBox(int maxAmps, int... tiers) {
         return CTPPRegistration.conditionalRegistration(gtmEnabled("GTMElectricGearBox"),
@@ -240,6 +247,29 @@ public class CTPPMachines {
                     .register();
         }
         REGISTRATE.creativeModeTab(() -> MACHINE);
+        for (int tier : GTCovers.ALL_TIERS) {
+            String voltage = VN[tier].toLowerCase(Locale.ROOT);
+            ELECTRIC_ARM[tier] = REGISTRATE.machine(voltage + "_electric_arm", MachineDefinition::new,
+                    holder -> new ElectricArmMachine(holder, tier), ElectricArmBlock::new,
+                    MetaMachineItem::new, ElectricArmBlockEntity::new)
+                    .tier(tier)
+                    .langValue(VNF[tier] + " Electric Mechanical Arm")
+                    .cnLangValue(VNF[tier] + " 电动机械臂")
+                    .rotationState(RotationState.Y_AXIS)
+                    .blockProp(BlockBehaviour.Properties::noOcclusion)
+                    .hasBER(false)
+                    .blockModel((ctx, prov) -> CTPPMachineModels.electricArm(ctx.getEntry(), prov, voltage))
+                    .itemBuilder(item -> item.model((ctx, prov) -> prov.withExistingParent(ctx.getName(),
+                            CTPP.id("block/electric_arm/" + voltage + "/item"))))
+                    .tooltips(Component.translatable("gtceu.universal.tooltip.voltage_in",
+                            FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
+                            Component.translatable("gtceu.universal.tooltip.amperage_in", 1),
+                            ArmTerminal.limits.translate(ElectricArmMachine.range(tier),
+                                    ElectricArmMachine.slots(tier)),
+                            ArmTerminal.throughput(tier),
+                            ArmTerminal.instructions.translate(), ArmTerminal.listHint.translate())
+                    .register();
+        }
         KINETIC_INPUT_BOX = registerKineticTieredMachines(
                 "kinetic_input_box",
                 "应力输入箱",
